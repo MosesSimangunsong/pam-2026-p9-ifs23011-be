@@ -3,7 +3,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 
 from database import init_db
-
+from config import Config
 
 def create_app() -> Flask:
     """
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     init_db()
 
     app   = create_app()
-    port  = int(os.getenv("PORT", 5000))
+    port  = Config.PORT 
     debug = os.getenv("FLASK_DEBUG", "true").lower() == "true"
 
     print(f"[APP] Server berjalan di http://0.0.0.0:{port}")

@@ -5,6 +5,10 @@ load_dotenv()
 
 
 class Config:
+    # ── Server ────────────────────────────────────────────────────────────────
+    # PERBAIKAN: Baca PORT utama server, fallback ke APP_PORT, lalu default 5000
+    PORT        = int(os.environ.get("PORT", os.environ.get("APP_PORT", 5000)))
+
     # ── Database ──────────────────────────────────────────────────────────────
     DB_HOST     = os.getenv("DB_HOST", "localhost")
     DB_PORT     = int(os.getenv("DB_PORT", 5432))
